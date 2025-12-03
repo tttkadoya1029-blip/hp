@@ -1,0 +1,148 @@
+/* 全体のリセットは必要に応じて */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+    "Segoe UI", sans-serif;
+}
+
+/* ヘッダー全体 */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+  background-color: #ffffff;
+  overflow: hidden;
+  padding: 0 3vw;  /* 画面幅に応じて拡大縮小 */
+}
+
+/* 右上ナビゲーション */
+.hero-nav {
+  position: absolute;
+  top: 3vh;
+  right: 4vw;
+  z-index: 10;
+}
+
+.hero-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2vw;  /* 画面幅に応じて間隔を調整 */
+}
+
+.hero-nav a {
+  text-decoration: none;
+  font-size: clamp(12px, 1vw, 16px);  /* 画面に応じて12px〜16pxの範囲で変化 */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #111;
+  border-bottom: 2px solid #111;
+  padding-bottom: 2px;
+}
+
+.hero-nav a:hover {
+  opacity: 0.7;
+}
+
+/* 左側テキストエリア */
+.hero-left {
+  flex: 1 1 50%;
+  padding-left: 2vw;
+}
+
+/* タイトルと黄色棒線の配置 */
+.hero-title-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 黄色の棒線画像 */
+.hero-accent {
+  height: clamp(120px, 12vh, 180px);  /* 画面高さに応じて調整 */
+  width: auto;
+  margin-right: 1.5vw;
+}
+
+/* メインタイトル */
+.hero-title {
+  font-size: clamp(32px, 3.5vw, 48px);  /* 画面幅に応じて32px〜48pxで変化 */
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* サブコピー用（必要な場合だけ使用） */
+.hero-subtitle {
+  margin-top: 2vh;
+  font-size: clamp(14px, 1.2vw, 18px);  /* 画面幅に応じて変化 */
+  line-height: 1.8;
+  padding-right: 50px;
+}
+
+/* 右側の写真エリア */
+.hero-right {
+  flex: 1 1 50%;
+  height: 100%;
+  position: relative;
+}
+
+/* 写真を斜めにカット */
+.hero-image {
+  position: absolute;
+  right: -25vw;  /* 画面幅に応じてはみ出し具合を調整 */
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  object-fit: cover;
+  object-position: left center;  /* 写真を左に寄せて右側のビルを表示 */
+
+  /* 左側が斜めになるようにクリップ */
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* 簡易レスポンシブ対応 */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    padding: 20px;
+    height: auto;
+  }
+
+  .hero-left,
+  .hero-right {
+    flex: none;
+    width: 100%;
+  }
+
+  .hero-image {
+    position: static;
+    width: 100%;
+    height: 260px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .hero-nav {
+    position: static;
+    margin-bottom: 16px;
+    align-self: flex-end;
+  }
+
+  .hero-title {
+    font-size: 32px;
+    white-space: normal;
+  }
+
+  .hero-accent {
+    height: 120px;
+    margin-right: 16px;
+  }
+}
